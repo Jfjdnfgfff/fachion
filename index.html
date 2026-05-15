@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion King | أزياء رجالية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c8a96e;
+      --gold-light: #e8c98e;
+      --gold-dark: #9a7a40;
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --dark3: #222222;
+      --white: #f5f0e8;
+      --gray: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, transparent 100%);
+      transition: background 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(0,0,0,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200,169,110,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 700 !important;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+    .nav-cta::after { display: none !important; }
+    .burger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .burger span { display: block; width: 25px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(200,169,110,0.08) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.95) 100%),
+        url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(200,169,110,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(200,169,110,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 60%, rgba(200,169,110,0.2) 0%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+      opacity: 0;
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(245,240,232,0.7);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.4s ease forwards;
+      opacity: 0;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.6s ease forwards;
+      opacity: 0;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.9rem 2.5rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2.5rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid rgba(245,240,232,0.4);
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: fadeUp 1s 1s ease forwards;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--gold);
+      padding: 0.8rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--black);
+      padding: 0 3rem;
+    }
+    .marquee-item::after {
+      content: '✦';
+      margin-right: 3rem;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .section-line {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.2rem auto 0;
+    }
+
+    /* ── COLLECTIONS ── */
+    #collections {
+      padding: 7rem 3rem;
+      background: var(--dark);
+    }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .collection-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(200,169,110,0.1);
+      transition: transform 0.4s, border-color 0.4s;
+    }
+    .collection-card:hover { transform: translateY(-8px); border-color: rgba(200,169,110,0.4); }
+    .collection-card.large { grid-row: span 2; }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+      filter: brightness(0.85);
+    }
+    .collection-card.large .card-img { min-height: 660px; }
+    .collection-card:hover .card-img { transform: scale(1.06); }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      transition: background 0.4s;
+    }
+    .collection-card:hover .card-overlay { background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); }
+    .card-tag {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: gap 0.3s;
+    }
+    .card-btn:hover { gap: 0.9rem; }
+    .card-btn svg { width: 16px; height: 16px; }
+
+    /* ── FEATURES ── */
+    #features {
+      padding: 7rem 3rem;
+      background: var(--black);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-item {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid rgba(200,169,110,0.12);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .feature-item:hover {
+      border-color: rgba(200,169,110,0.4);
+      background: rgba(200,169,110,0.03);
+    }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.5rem;
+      color: var(--gold);
+    }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .feature-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 7rem 3rem;
+      background: var(--dark2);
+    }
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid rgba(200,169,110,0.2);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--gold);
+      color: var(--black);
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+    .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      display: block;
+      line-height: 1;
+    }
+    .badge-text {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .about-text { padding-bottom: 1rem; }
+    .about-text .section-header { text-align: right; margin-bottom: 2rem; }
+    .about-text .section-line { margin: 1.2rem 0 0; }
+    .about-desc {
+      font-size: 1rem;
+      color: rgba(245,240,232,0.75);
+      line-height: 2;
+      margin-bottom: 1.5rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 7rem 3rem;
+      background: var(--dark);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 250px);
+      gap: 8px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      filter: brightness(0.8);
+    }
+    .gallery-item:hover img { transform: scale(1.1); filter: brightness(1); }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(200,169,110,0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-overlay svg { width: 40px; height: 40px; color: white; }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 7rem 3rem;
+      background: var(--black);
+    }
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info .section-header { text-align: right; }
+    .contact-info .section-line { margin: 1.2rem 0 0; }
+    .contact-desc {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 2;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      text-decoration: none;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid rgba(200,169,110,0.15);
+      transition: all 0.3s;
+      color: var(--white);
+    }
+    .contact-link:hover {
+      border-color: var(--gold);
+      background: rgba(200,169,110,0.06);
+      transform: translateX(-5px);
+    }
+    .contact-link-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-link-icon.whatsapp { background: rgba(37,211,102,0.15); }
+    .contact-link-icon.facebook { background: rgba(24,119,242,0.15); }
+    .contact-link-icon.maps { background: rgba(200,169,110,0.15); }
+    .contact-link-icon svg { width: 22px; height: 22px; }
+    .link-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: block;
+    }
+    .link-val {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+    .map-frame {
+      border: 1px solid rgba(200,169,110,0.2);
+      overflow: hidden;
+      height: 420px;
+      position: relative;
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: invert(90%) hue-rotate(180deg) saturate(0.8) brightness(0.9);
+    }
+    .map-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.8);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-top: 1px solid rgba(200,169,110,0.2);
+    }
+    .map-label svg { width: 18px; height: 18px; color: var(--gold); }
+    .map-label span { font-size: 0.85rem; color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark3);
+      border-top: 1px solid rgba(200,169,110,0.15);
+      padding: 3rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--white); }
+    .footer-tagline {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold-dark);
+      margin: 1.5rem auto;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(136,136,136,0.6);
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      animation: pulse-green 2.5s infinite;
+      transition: transform 0.3s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float svg { width: 30px; height: 30px; color: white; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.7); }
+    }
+    @keyframes pulse-green {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── PRODUCTS SECTION ── */
+    #products {
+      padding: 7rem 3rem;
+      background: var(--dark2);
+    }
+    .products-section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .shop-layout {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .filter-sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--dark3);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 4px;
+      padding: 1.5rem 1.2rem;
+      position: sticky;
+      top: 90px;
+    }
+    .filter-sidebar h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .reset-btn {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gray);
+      background: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      font-family: 'Cairo', sans-serif;
+    }
+    .reset-btn:hover { color: var(--gold); }
+    .filter-group {
+      margin-bottom: 1.2rem;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.6rem;
+    }
+    .filter-group select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      background: var(--dark);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 2px;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-family: 'Cairo', sans-serif;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .filter-group select:focus { border-color: var(--gold); }
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toggle-group span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .fk-switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .fk-switch input { opacity: 0; width: 0; height: 0; }
+    .fk-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--dark);
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 100px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .fk-slider::before {
+      content: '';
+      position: absolute;
+      height: 14px; width: 14px;
+      right: 3px; bottom: 3px;
+      background: var(--gray);
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    .fk-switch input:checked + .fk-slider { background: var(--gold); border-color: var(--gold); }
+    .fk-switch input:checked + .fk-slider::before { transform: translateX(-18px); background: var(--black); }
+
+    .shop-main { flex: 1; min-width: 0; }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .cat-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .prod-count-badge {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(200,169,110,0.1);
+      border: 1px solid rgba(200,169,110,0.25);
+      border-radius: 100px;
+      padding: 2px 12px;
+    }
+    .view-btns { display: flex; align-items: center; gap: 6px; }
+    .view-btn {
+      width: 34px; height: 34px;
+      background: var(--dark3);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 2px;
+      color: var(--gray);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .view-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .view-btn.active { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+    .mob-filter-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 0.5rem 1rem;
+      background: var(--dark3);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 2px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .mob-filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .mob-close-filter {
+      display: none;
+      padding: 0.4rem 1rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 2px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+
+    .cat-tabs-wrap {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .cat-tab {
+      padding: 0.5rem 1.2rem;
+      background: var(--dark3);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 1px;
+    }
+    .cat-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .cat-tab.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .products-grid.col4 { grid-template-columns: repeat(4, 1fr); }
+    .products-grid.list-view { grid-template-columns: 1fr; }
+
+    .p-card {
+      background: var(--dark3);
+      border: 1px solid rgba(200,169,110,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+    }
+    .p-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200,169,110,0.4);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .p-img-wrap { position: relative; overflow: hidden; background: var(--dark2); }
+    .p-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+      filter: brightness(0.9);
+    }
+    .p-card:hover .p-img { transform: scale(1.06); filter: brightness(1); }
+    .products-grid.col4 .p-img { height: 200px; }
+    .products-grid.list-view .p-card { flex-direction: row; }
+    .products-grid.list-view .p-img-wrap { width: 200px; flex-shrink: 0; }
+    .products-grid.list-view .p-img { height: 100%; min-height: 160px; }
+
+    .p-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 10px;
+      background: rgba(10,10,10,0.85);
+      border: 1px solid rgba(200,169,110,0.4);
+      border-radius: 2px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .p-badge.sale {
+      background: rgba(200,169,110,0.9);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .p-body {
+      padding: 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.5rem;
+    }
+    .p-cat-tag {
+      font-size: 0.6rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .p-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .products-grid.list-view .p-name { font-size: 1.2rem; }
+    .p-desc {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.6;
+      display: none;
+    }
+    .products-grid.list-view .p-desc { display: block; }
+
+    .p-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      gap: 0.5rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(200,169,110,0.1);
+    }
+    .p-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .p-price .cur { font-family: 'Cairo', sans-serif; font-size: 0.75rem; font-weight: 600; color: var(--gray); }
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.45rem 0.9rem;
+      background: transparent;
+      border: 1px solid rgba(200,169,110,0.35);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.75rem;
+      font-family: 'Cairo', sans-serif;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-buy:hover { background: var(--gold); color: var(--black); box-shadow: 0 4px 14px rgba(200,169,110,0.3); }
+
+    .grid-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    /* Skeleton */
+    .p-skeleton {
+      background: var(--dark3);
+      border: 1px solid rgba(200,169,110,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .sk-img { height: 260px; background: linear-gradient(90deg, var(--dark3) 25%, var(--dark2) 50%, var(--dark3) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    .sk-body { padding: 1rem; }
+    .sk-line { height: 12px; border-radius: 2px; background: linear-gradient(90deg, var(--dark3) 25%, var(--dark2) 50%, var(--dark3) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; margin-bottom: 0.6rem; }
+    .sk-line.s { width: 55%; }
+    .sk-line.b { height: 32px; margin-top: 1rem; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    @media (max-width: 1024px) {
+      #products { padding: 5rem 1.5rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid.col4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .filter-sidebar {
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        z-index: 900;
+        border-radius: 0;
+        overflow-y: auto;
+        padding-top: 3rem;
+        border: none;
+      }
+      .filter-sidebar.open { display: block; }
+      .mob-filter-btn { display: inline-flex; }
+      .mob-close-filter { display: inline-block; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+      .products-grid.list-view { grid-template-columns: 1fr; }
+      .products-grid.list-view .p-img-wrap { width: 130px; }
+    }
+    @media (max-width: 500px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .collections-grid { grid-template-columns: repeat(2, 1fr); }
+      .collection-card.large { grid-row: span 1; }
+      .collection-card.large .card-img { min-height: 320px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img { height: 400px; }
+      .about-img-badge { left: 1rem; bottom: -1rem; }
+      .about-text .section-header { text-align: center; }
+      .about-text .section-line { margin: 1.2rem auto 0; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: span 2; height: 300px; }
+      .gallery-item { height: 200px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-info .section-header { text-align: center; }
+      .contact-info .section-line { margin: 1.2rem auto 0; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.98);
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.2rem; }
+      .burger { display: flex; z-index: 1001; }
+      #collections, #features, #about, #gallery, #contact { padding: 5rem 1.5rem; }
+      .collections-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .features-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child { grid-column: span 2; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Fashion <span>King</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#collections">المجموعات</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#gallery">المعرض</a></li>
+      <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+    </ul>
+    <div class="burger" id="burger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">أزياء رجالية فاخرة — وهران</div>
+      <h1 class="hero-title">
+        FASHION<br><span class="gold">KING</span>
+      </h1>
+      <p class="hero-sub">الرقي في كل تفصيل — الأناقة هويتك</p>
+      <div class="hero-btns">
+        <a href="#collections" class="btn-primary">استكشف المجموعة</a>
+        <a href="#contact" class="btn-outline">تواصل معنا</a>
+      </div>
+    </div>
+    <div class="hero-scroll" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">
+      <div class="scroll-line"></div>
+      <span>مرر لأسفل</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span class="marquee-item">أزياء رجالية</span>
+      <span class="marquee-item">Fashion King Oran</span>
+      <span class="marquee-item">تشكيلات حصرية</span>
+      <span class="marquee-item">جودة لا تُضاهى</span>
+      <span class="marquee-item">Men's Fashion</span>
+      <span class="marquee-item">أناقة راقية</span>
+      <span class="marquee-item">وهران الجزائر</span>
+      <span class="marquee-item">أزياء رجالية</span>
+      <span class="marquee-item">Fashion King Oran</span>
+      <span class="marquee-item">تشكيلات حصرية</span>
+      <span class="marquee-item">جودة لا تُضاهى</span>
+      <span class="marquee-item">Men's Fashion</span>
+      <span class="marquee-item">أناقة راقية</span>
+      <span class="marquee-item">وهران الجزائر</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section id="collections">
+    <div class="section-header reveal">
+      <span class="section-tag">تشكيلاتنا</span>
+      <h2 class="section-title">مجموعات مختارة بعناية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card large reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="كاجوال فاخر" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-tag">الأكثر طلباً</span>
+          <h3 class="card-title">الأناقة اليومية</h3>
+          <a href="#contact" class="card-btn">
+            تسوق الآن
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="collection-card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80" alt="بدل رجالية" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-tag">كلاسيك</span>
+          <h3 class="card-title">بدل رجالية</h3>
+          <a href="#contact" class="card-btn">
+            تسوق الآن
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="collection-card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800&q=80" alt="عصري كاجوال" loading="lazy" />
+        <div class="card-overlay">
+          <span class="card-tag">عصري</span>
+          <h3 class="card-title">الستايل الحديث</h3>
+          <a href="#contact" class="card-btn">
+            تسوق الآن
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="products-section-header reveal">
+      <span class="section-tag">كتالوج الملابس</span>
+      <h2 class="section-title">منتجاتنا <span style="color:var(--gold)">المميزة</span></h2>
+      <div class="section-line"></div>
+      <p style="color:var(--gray);font-size:0.9rem;margin-top:1rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8">اكتشف أحدث تشكيلات الأزياء الرجالية الفاخرة — أناقة لا تُضاهى بأسعار تنافسية</p>
+    </div>
+
+    <div class="shop-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="filter-sidebar" id="fkFilterSidebar">
+        <h3>
+          الفلاتر
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="reset-btn" id="fkResetFilters">إعادة تعيين</button>
+            <button class="mob-close-filter" onclick="document.getElementById('fkFilterSidebar').classList.remove('open')">✕</button>
+          </div>
+        </h3>
+
+        <div class="filter-group">
+          <label for="fkSortPrice">ترتيب السعر</label>
+          <select id="fkSortPrice">
+            <option value="">الافتراضي</option>
+            <option value="asc">من الأقل للأعلى ↑</option>
+            <option value="desc">من الأعلى للأقل ↓</option>
+          </select>
+        </div>
+
+        <div class="filter-group toggle-group">
+          <span>عروض فقط</span>
+          <label class="fk-switch">
+            <input type="checkbox" id="fkFilterSale">
+            <span class="fk-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-group" style="margin-top:1rem">
+          <label for="fkFilterSize">المقاس</label>
+          <select id="fkFilterSize">
+            <option value="">الكل</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="shop-main">
+        <div class="cat-header">
+          <h2>
+            جميع المنتجات
+            <span class="prod-count-badge" id="fkProdCount">0 منتج</span>
+          </h2>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+            <button class="mob-filter-btn" onclick="document.getElementById('fkFilterSidebar').classList.add('open')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+              فلاتر
+            </button>
+            <div class="view-btns">
+              <button class="view-btn active" data-fkview="col3" title="3 أعمدة">
+                <svg width="12" height="12" viewBox="0 0 15 15" fill="currentColor"><rect x="0" y="0" width="4" height="4"/><rect x="5.5" y="0" width="4" height="4"/><rect x="11" y="0" width="4" height="4"/><rect x="0" y="5.5" width="4" height="4"/><rect x="5.5" y="5.5" width="4" height="4"/><rect x="11" y="5.5" width="4" height="4"/><rect x="0" y="11" width="4" height="4"/><rect x="5.5" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/></svg>
+              </button>
+              <button class="view-btn" data-fkview="col4" title="4 أعمدة">
+                <svg width="12" height="12" viewBox="0 0 15 15" fill="currentColor"><rect x="0" y="0" width="3" height="3"/><rect x="4" y="0" width="3" height="3"/><rect x="8" y="0" width="3" height="3"/><rect x="12" y="0" width="3" height="3"/><rect x="0" y="4" width="3" height="3"/><rect x="4" y="4" width="3" height="3"/><rect x="8" y="4" width="3" height="3"/><rect x="12" y="4" width="3" height="3"/><rect x="0" y="8" width="3" height="3"/><rect x="4" y="8" width="3" height="3"/><rect x="8" y="8" width="3" height="3"/><rect x="12" y="8" width="3" height="3"/></svg>
+              </button>
+              <button class="view-btn" data-fkview="list" title="قائمة">
+                <svg width="12" height="12" viewBox="0 0 15 15" fill="currentColor"><rect x="0" y="0" width="15" height="3" rx="1"/><rect x="0" y="6" width="15" height="3" rx="1"/><rect x="0" y="12" width="15" height="3" rx="1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="cat-tabs-wrap" id="fkCatTabs">
+          <button class="cat-tab active" data-fkcat="">الكل</button>
+          <button class="cat-tab" data-fkcat="shirts">قمصان</button>
+          <button class="cat-tab" data-fkcat="pants">بناطيل</button>
+          <button class="cat-tab" data-fkcat="jackets">جاكيتات</button>
+          <button class="cat-tab" data-fkcat="suits">بدلات</button>
+          <button class="cat-tab" data-fkcat="accessories">إكسسوارات</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="fkProductsGrid">
+          <div class="p-skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line s"></div><div class="sk-line b"></div></div></div>
+          <div class="p-skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line s"></div><div class="sk-line b"></div></div></div>
+          <div class="p-skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line s"></div><div class="sk-line b"></div></div></div>
+          <div class="p-skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line s"></div><div class="sk-line b"></div></div></div>
+          <div class="p-skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line s"></div><div class="sk-line b"></div></div></div>
+          <div class="p-skeleton"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line s"></div><div class="sk-line b"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-header reveal">
+      <span class="section-tag">لماذا نحن</span>
+      <h2 class="section-title">ما يميزنا عن غيرنا</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="feature-title">جودة مضمونة</h3>
+        <p class="feature-desc">نختار أفضل الأقمشة والخامات العالمية لضمان راحتك وأناقتك</p>
+      </div>
+      <div class="feature-item reveal">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+        </svg>
+        <h3 class="feature-title">تشكيلات حصرية</h3>
+        <p class="feature-desc">مجموعات موسمية متجددة تواكب أحدث صيحات الموضة العالمية</p>
+      </div>
+      <div class="feature-item reveal">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="feature-title">أسعار تنافسية</h3>
+        <p class="feature-desc">نقدم أرقى الأزياء بأسعار في متناول الجميع دون المساومة على الجودة</p>
+      </div>
+      <div class="feature-item reveal">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+        <h3 class="feature-title">خدمة متميزة</h3>
+        <p class="feature-desc">فريق متخصص جاهز لمساعدتك في اختيار ما يناسب ذوقك وشخصيتك</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-img-wrap reveal">
+        <img class="about-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="متجر Fashion King" loading="lazy" />
+        <div class="about-img-badge">
+          <span class="badge-num">★</span>
+          <span class="badge-text">الأفضل في وهران</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-header">
+          <span class="section-tag">قصتنا</span>
+          <h2 class="section-title">Fashion King<br/>حيث الأناقة تلتقي بالشخصية</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="about-desc">
+          في Fashion King، نؤمن بأن الملابس أكثر من مجرد قماش — إنها تعبير عن هويتك وثقتك بنفسك. نقدم لك أفضل التشكيلات الرجالية التي تجمع بين الأصالة والعصرية.
+        </p>
+        <p class="about-desc">
+          من وهران إلى كل الجزائر، نلتزم بتقديم ملابس راقية تعكس شخصيتك المميزة، بأسعار تناسب الجميع وجودة لا تُضاهى.
+        </p>
+        <div class="about-stats">
+          <div>
+            <span class="stat-num">500+</span>
+            <span class="stat-label">تشكيلة متنوعة</span>
+          </div>
+          <div>
+            <span class="stat-num">1K+</span>
+            <span class="stat-label">زبون راضٍ</span>
+          </div>
+          <div>
+            <span class="stat-num">100%</span>
+            <span class="stat-label">جودة مضمونة</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn-primary">تواصل معنا الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-header reveal">
+      <span class="section-tag">معرض الصور</span>
+      <h2 class="section-title">إطلالات مُلهِمة</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80" alt="إطلالة 1" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1536766820879-059fec98ec0a?w=600&q=80" alt="إطلالة 2" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=600&q=80" alt="إطلالة 3" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1598808503746-f34cfb2af66a?w=600&q=80" alt="إطلالة 4" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=600&q=80" alt="إطلالة 5" loading="lazy" />
+        <div class="gallery-item-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="section-header">
+          <span class="section-tag">تواصل معنا</span>
+          <h2 class="section-title">نحن هنا<br/>لخدمتك</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="contact-desc">
+          هل لديك سؤال عن التشكيلات أو تريد مساعدة في الاختيار؟ تواصل معنا عبر أي من القنوات أدناه، سنرد عليك بأسرع وقت.
+        </p>
+        <div class="contact-links">
+          <a href="https://wa.me/213656809246" target="_blank" class="contact-link">
+            <div class="contact-link-icon whatsapp">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#25d366">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="link-label">واتساب</span>
+              <div class="link-val">0656 80 92 46</div>
+            </div>
+          </a>
+          <a href="https://www.facebook.com/search/top?q=Fashion%20king%20oran" target="_blank" class="contact-link">
+            <div class="contact-link-icon facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#1877f2">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="link-label">فيسبوك</span>
+              <div class="link-val">Fashion king oran</div>
+            </div>
+          </a>
+          <a href="https://maps.app.goo.gl/28qAckBWneVkDYmCA" target="_blank" class="contact-link">
+            <div class="contact-link-icon maps">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--gold)">
+                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="link-label">موقعنا</span>
+              <div class="link-val">وهران، الجزائر</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe
+          src="https://maps.google.com/maps?q=35.697,+-0.629&z=15&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="موقع Fashion King"
+        ></iframe>
+        <div class="map-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Fashion King — وهران، الجزائر</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Fashion <span>King</span></div>
+    <p class="footer-tagline">أزياء رجالية فاخرة — وهران، الجزائر</p>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">© 2024 Fashion King. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT BUTTON -->
+  <a href="https://wa.me/213656809246" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- PRODUCTS SCRIPT -->
+  <script>
+  (function() {
+    'use strict';
+
+    const FK_PRODUCTS = [
+      { id:1,  name:'قميص كلاسيكي أبيض',         cat:'shirts',      price:3500,  sale:false, sizes:['S','M','L','XL'],     desc:'قميص رسمي فاخر من القطن المصري الخالص، مثالي للمناسبات الرسمية.',  img:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&q=80' },
+      { id:2,  name:'قميص أكسفورد أزرق',          cat:'shirts',      price:4200,  sale:false, sizes:['M','L','XL','XXL'],   desc:'قميص أكسفورد بنسيج متين ومريح، تصميم عصري.',                          img:'https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=600&q=80' },
+      { id:3,  name:'قميص لينن صيفي',             cat:'shirts',      price:2800,  sale:true,  sizes:['S','M','L'],          desc:'قميص لينن خفيف الوزن، مثالي لأيام الصيف.',                           img:'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80' },
+      { id:4,  name:'بنطلون سلاكس رمادي',         cat:'pants',       price:5500,  sale:false, sizes:['M','L','XL'],         desc:'بنطلون سلاكس بقصّة مستقيمة، مناسب للعمل والسهرات.',                  img:'https://images.unsplash.com/photo-1594938298603-c8148c4b984b?w=600&q=80' },
+      { id:5,  name:'جينز ضيق أسود',              cat:'pants',       price:4800,  sale:false, sizes:['S','M','L','XL'],     desc:'جينز أسود بقصّة ضيقة عصرية، مريح طوال اليوم.',                       img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80' },
+      { id:6,  name:'بنطلون كاجوال بيج',          cat:'pants',       price:3900,  sale:true,  sizes:['M','L','XL','XXL'],   desc:'بنطلون كاجوال مريح للإطلالة اليومية.',                                img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80' },
+      { id:7,  name:'جاكيت جلد أسود',             cat:'jackets',     price:12500, sale:false, sizes:['M','L','XL'],         desc:'جاكيت جلد طبيعي فاخر، تصميم كلاسيكي يدوم للأبد.',                   img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80' },
+      { id:8,  name:'جاكيت بلازر نيفي',           cat:'jackets',     price:8900,  sale:false, sizes:['S','M','L','XL'],     desc:'بلازر نيفي بقصة slim fit، إطلالة أنيقة لكل مناسبة.',                 img:'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&q=80' },
+      { id:9,  name:'جاكيت صوف شتوي',             cat:'jackets',     price:9800,  sale:true,  sizes:['L','XL','XXL'],       desc:'جاكيت صوف ثقيل للشتاء، دفء فاخر وأناقة في آن.',                     img:'https://images.unsplash.com/photo-1520975916090-3105956dac38?w=600&q=80' },
+      { id:10, name:'بدلة رسمية ذهبية',           cat:'suits',       price:22000, sale:false, sizes:['M','L','XL'],         desc:'بدلة رسمية كاملة من صوف إيطالي فاخر، مثالية للحفلات والمناسبات.',   img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80' },
+      { id:11, name:'بدلة سوداء slim fit',         cat:'suits',       price:19500, sale:false, sizes:['S','M','L','XL'],     desc:'بدلة سوداء بقصة slim fit عصرية، للرجل الواثق من نفسه.',             img:'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=600&q=80' },
+      { id:12, name:'بدلة رمادية فاخرة',          cat:'suits',       price:17800, sale:true,  sizes:['M','L','XL','XXL'],   desc:'بدلة رمادية بلمسة كلاسيكية راقية.',                                  img:'https://images.unsplash.com/photo-1594938374182-a57c6e5fbe22?w=600&q=80' },
+      { id:13, name:'ساعة يد فاخرة',              cat:'accessories', price:15000, sale:false, sizes:['ONE SIZE'],           desc:'ساعة يد بحزام جلدي وإطار ذهبي، أناقة على مدار الساعة.',             img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80' },
+      { id:14, name:'حذاء أوكسفورد جلدي',         cat:'accessories', price:8500,  sale:false, sizes:['40','41','42','43','44'], desc:'حذاء أوكسفورد من الجلد الطبيعي، صنع يدوي.',                        img:'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=600&q=80' },
+      { id:15, name:'حزام جلد بإبزيم ذهبي',      cat:'accessories', price:2500,  sale:true,  sizes:['ONE SIZE'],           desc:'حزام جلد أصلي بإبزيم ذهبي فاخر.',                                    img:'https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=600&q=80' },
+      { id:16, name:'ربطة عنق حرير',              cat:'accessories', price:1800,  sale:false, sizes:['ONE SIZE'],           desc:'ربطة عنق من الحرير الطبيعي، ألوان متعددة.',                          img:'https://images.unsplash.com/photo-1589756191540-f91a1e7d0d0c?w=600&q=80' },
+    ];
+
+    const CAT_NAMES = {
+      '': 'جميع المنتجات',
+      'shirts': 'قمصان',
+      'pants': 'بناطيل',
+      'jackets': 'جاكيتات',
+      'suits': 'بدلات',
+      'accessories': 'إكسسوارات'
+    };
+
+    let fkActiveCat = '';
+    let fkView = 'col3';
+    const WA_NUMBER = '213656809246';
+
+    const grid   = document.getElementById('fkProductsGrid');
+    const count  = document.getElementById('fkProdCount');
+    const sort   = document.getElementById('fkSortPrice');
+    const sale   = document.getElementById('fkFilterSale');
+    const size   = document.getElementById('fkFilterSize');
+
+    function fkEsc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fkRender() {
+      let items = FK_PRODUCTS.slice();
+
+      if (fkActiveCat) items = items.filter(p => p.cat === fkActiveCat);
+      if (sale.checked) items = items.filter(p => p.sale);
+      if (size.value)   items = items.filter(p => p.sizes.includes(size.value));
+      if (sort.value === 'asc')  items.sort((a,b) => a.price - b.price);
+      if (sort.value === 'desc') items.sort((a,b) => b.price - a.price);
+
+      count.textContent = items.length + ' منتج';
+
+      if (!items.length) {
+        grid.innerHTML = '<p class="grid-msg">لا توجد منتجات تطابق الفلتر.</p>';
+        return;
+      }
+
+      grid.innerHTML = items.map((p, i) => {
+        const waMsg = encodeURIComponent('مرحبا، أريد طلب: ' + p.name + ' — ' + p.price.toLocaleString('ar-DZ') + ' دج');
+        return `
+        <article class="p-card" style="transition-delay:${(i%4)*60}ms">
+          <div class="p-img-wrap">
+            <img class="p-img" src="${fkEsc(p.img)}" alt="${fkEsc(p.name)}" loading="lazy"
+                 onerror="this.src='https://via.placeholder.com/600x400/1a1a1a/c8a96e?text=Fashion+King'" />
+            ${p.sale ? '<span class="p-badge sale">عرض خاص</span>' : '<span class="p-badge">✓ متوفر</span>'}
+          </div>
+          <div class="p-body">
+            <span class="p-cat-tag">${fkEsc(CAT_NAMES[p.cat] || p.cat)}</span>
+            <h3 class="p-name">${fkEsc(p.name)}</h3>
+            <p class="p-desc">${fkEsc(p.desc)}</p>
+            <div class="p-footer">
+              <div class="p-price">${p.price.toLocaleString('ar-DZ')} <span class="cur">دج</span></div>
+              <a class="btn-buy" href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank" rel="noopener">
+                اطلب الآن ↗
+              </a>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      fkObserveCards();
+    }
+
+    function fkObserveCards() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'translateY(0)';
+            }, i * 60);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      grid.querySelectorAll('.p-card').forEach(c => {
+        c.style.opacity = '0';
+        c.style.transform = 'translateY(28px)';
+        c.style.transition = 'opacity 0.55s ease, transform 0.55s ease, border-color 0.4s, box-shadow 0.4s';
+        io.observe(c);
+      });
+    }
+
+    document.querySelectorAll('[data-fkcat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-fkcat]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        fkActiveCat = btn.dataset.fkcat;
+        fkRender();
+      });
+    });
+
+    document.querySelectorAll('[data-fkview]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-fkview]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        fkView = btn.dataset.fkview;
+        grid.className = 'products-grid' + (fkView !== 'col3' ? ' ' + fkView : '');
+        fkRender();
+      });
+    });
+
+    sort.addEventListener('change', fkRender);
+    sale.addEventListener('change', fkRender);
+    size.addEventListener('change', fkRender);
+
+    document.getElementById('fkResetFilters').addEventListener('click', () => {
+      sort.value = '';
+      sale.checked = false;
+      size.value = '';
+      fkActiveCat = '';
+      document.querySelectorAll('[data-fkcat]').forEach(b => b.classList.toggle('active', b.dataset.fkcat === ''));
+      fkRender();
+    });
+
+    setTimeout(fkRender, 600);
+  })();
+  </script>
+
+  <script>
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav toggle
+    function toggleNav() {
+      const links = document.getElementById('navLinks');
+      links.classList.toggle('open');
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // Staggered children inside grids
+    document.querySelectorAll('.collections-grid, .features-grid, .gallery-grid').forEach(grid => {
+      const children = grid.querySelectorAll('.collection-card, .feature-item, .gallery-item');
+      const gridObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            children.forEach((child, i) => {
+              setTimeout(() => {
+                child.style.opacity = '1';
+                child.style.transform = 'translateY(0)';
+              }, i * 120);
+            });
+            gridObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      children.forEach(child => {
+        child.style.opacity = '0';
+        child.style.transform = 'translateY(30px)';
+        child.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      });
+      gridObserver.observe(grid);
+    });
+  </script>
+</body>
+</html>
